@@ -39,9 +39,7 @@
 #     return response.choices[0].message.content
 
 
-
 from openai import OpenAI
-import os
 import streamlit as st
 
 client = OpenAI(
