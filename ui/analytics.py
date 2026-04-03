@@ -487,24 +487,24 @@ def analytics_page():
         monthly_sales['YearMonth'] = monthly_sales['YearMonth'].astype(str)
 
 
-        fig_rev, ax = plt.subplots(figsize=(6, 4))
-        ax.plot(range(len(monthly_sales)), monthly_sales['Revenue'], marker='o', linewidth=2)
-        ax.set_xlabel('Month')
-        ax.set_ylabel('Revenue (£ Thousands)')
-        ax.set_title('Monthly Revenue Trend')
-        # Format y-axis to show values in thousands
-        from matplotlib.ticker import FuncFormatter
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda x, p: f'£{x/1000:.0f}K'))
-        ax.grid(True, alpha=0.3)
-        ax.set_xticks(range(0, len(monthly_sales), 3))
-        ax.set_xticklabels(monthly_sales['YearMonth'].iloc[::3], rotation=45)
-        show_chart_with_ai(
-            fig_rev,
-            "Monthly Revenue Trend",
-            monthly_sales['YearMonth'].tolist(),
-            monthly_sales['Revenue'].tolist(),
-            key="sales_rev_trend"
-        )
+        # fig_rev, ax = plt.subplots(figsize=(6, 4))
+        # ax.plot(range(len(monthly_sales)), monthly_sales['Revenue'], marker='o', linewidth=2)
+        # ax.set_xlabel('Month')
+        # ax.set_ylabel('Revenue (£ Thousands)')
+        # ax.set_title('Monthly Revenue Trend')
+        # # Format y-axis to show values in thousands
+        # from matplotlib.ticker import FuncFormatter
+        # ax.yaxis.set_major_formatter(FuncFormatter(lambda x, p: f'£{x/1000:.0f}K'))
+        # ax.grid(True, alpha=0.3)
+        # ax.set_xticks(range(0, len(monthly_sales), 3))
+        # ax.set_xticklabels(monthly_sales['YearMonth'].iloc[::3], rotation=45)
+        # show_chart_with_ai(
+        #     fig_rev,
+        #     "Monthly Revenue Trend",
+        #     monthly_sales['YearMonth'].tolist(),
+        #     monthly_sales['Revenue'].tolist(),
+        #     key="sales_rev_trend"
+        # )
 
         fig_txn, ax = plt.subplots(figsize=(6, 4))
         ax.bar(range(len(monthly_sales)), monthly_sales['Transactions'])
@@ -542,25 +542,25 @@ def analytics_page():
             key="sales_dow"
         )
 
-        monthly_pattern = df.groupby('Month')['TotalAmount'].sum()
-        months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-        fig_season, ax = plt.subplots(figsize=(6, 4))
-        ax.plot(monthly_pattern.index, monthly_pattern.values, marker='o', linewidth=2)
-        ax.set_xlabel('Month')
-        ax.set_ylabel('Revenue (£ Thousands)')
-        ax.set_title('Seasonal Pattern')
-        from matplotlib.ticker import FuncFormatter
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda x, p: f'£{x/1000:.0f}K'))
-        ax.set_xticks(range(1, 13))
-        ax.set_xticklabels(months, rotation=45)
-        ax.grid(True, alpha=0.3)
-        show_chart_with_ai(
-            fig_season,
-            "Seasonal Revenue Pattern",
-            months,
-            monthly_pattern.values.tolist(),
-            key="sales_seasonality"
-        )
+        # monthly_pattern = df.groupby('Month')['TotalAmount'].sum()
+        # months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+        # fig_season, ax = plt.subplots(figsize=(6, 4))
+        # ax.plot(monthly_pattern.index, monthly_pattern.values, marker='o', linewidth=2)
+        # ax.set_xlabel('Month')
+        # ax.set_ylabel('Revenue (£ Thousands)')
+        # ax.set_title('Seasonal Pattern')
+        # from matplotlib.ticker import FuncFormatter
+        # ax.yaxis.set_major_formatter(FuncFormatter(lambda x, p: f'£{x/1000:.0f}K'))
+        # ax.set_xticks(range(1, 13))
+        # ax.set_xticklabels(months, rotation=45)
+        # ax.grid(True, alpha=0.3)
+        # show_chart_with_ai(
+        #     fig_season,
+        #     "Seasonal Revenue Pattern",
+        #     months,
+        #     monthly_pattern.values.tolist(),
+        #     key="sales_seasonality"
+        # )
 
 
 
@@ -638,63 +638,63 @@ def analytics_page():
                 key="exact_top_quantity"
             )
 
-            fig_scatter, ax = plt.subplots(figsize=(7, 5))
-            scatter = ax.scatter(
-                product_stats['Total_Quantity'],
-                product_stats['Revenue'],
-                s=product_stats['Transactions'] * 2,
-                alpha=0.6,
-                c=product_stats['Unique_Customers'],
-                cmap='viridis'
-            )
-            ax.set_xlabel('Total Quantity Sold', fontsize=11)
-            ax.set_ylabel('Revenue (£ Thousands)', fontsize=11)
-            ax.set_title(
-                'Product Performance Matrix (Size=Transactions, Color=Customers)',
-                fontsize=12,
-                fontweight='bold'
-            )
-            ax.grid(True, alpha=0.3)
-            plt.colorbar(scatter, ax=ax, label='Unique Customers')
-            show_chart_with_ai(
-                fig_scatter,
-                "Product Performance Matrix",
-                product_stats['Total_Quantity'].astype(str).tolist(),
-                product_stats['Revenue'].tolist(),
-                key="exact_product_matrix"
-            )
+            # fig_scatter, ax = plt.subplots(figsize=(7, 5))
+            # scatter = ax.scatter(
+            #     product_stats['Total_Quantity'],
+            #     product_stats['Revenue'],
+            #     s=product_stats['Transactions'] * 2,
+            #     alpha=0.6,
+            #     c=product_stats['Unique_Customers'],
+            #     cmap='viridis'
+            # )
+            # ax.set_xlabel('Total Quantity Sold', fontsize=11)
+            # ax.set_ylabel('Revenue (£ Thousands)', fontsize=11)
+            # ax.set_title(
+            #     'Product Performance Matrix (Size=Transactions, Color=Customers)',
+            #     fontsize=12,
+            #     fontweight='bold'
+            # )
+            # ax.grid(True, alpha=0.3)
+            # plt.colorbar(scatter, ax=ax, label='Unique Customers')
+            # show_chart_with_ai(
+            #     fig_scatter,
+            #     "Product Performance Matrix",
+            #     product_stats['Total_Quantity'].astype(str).tolist(),
+            #     product_stats['Revenue'].tolist(),
+            #     key="exact_product_matrix"
+            # )
 
 
-            profit_products = product_stats.nlargest(15, 'Avg_Transaction_Value')
-            fig_profit, ax = plt.subplots(figsize=(7, 5))
-            ax.barh(
-                range(len(profit_products)),
-                profit_products['Avg_Transaction_Value'],
-                color='#A23B72',
-                alpha=0.8
-            )
-            ax.set_yticks(range(len(profit_products)))
-            ax.set_yticklabels(profit_products['ProductName'], fontsize=9)
-            ax.set_xlabel('Average Transaction Value (£)', fontsize=11)
-            ax.set_title(
-                'Top 15 Products by Average Transaction Value',
-                fontsize=12,
-                fontweight='bold'
-            )
-            ax.grid(True, alpha=0.3, axis='x')
-            show_chart_with_ai(
-                fig_profit,
-                "Most Profitable Products",
-                profit_products['ProductName'].tolist(),
-                profit_products['Avg_Transaction_Value'].tolist(),
-                key="exact_profit_products"
-            )
+            # profit_products = product_stats.nlargest(15, 'Avg_Transaction_Value')
+            # fig_profit, ax = plt.subplots(figsize=(7, 5))
+            # ax.barh(
+            #     range(len(profit_products)),
+            #     profit_products['Avg_Transaction_Value'],
+            #     color='#A23B72',
+            #     alpha=0.8
+            # )
+            # ax.set_yticks(range(len(profit_products)))
+            # ax.set_yticklabels(profit_products['ProductName'], fontsize=9)
+            # ax.set_xlabel('Average Transaction Value (£)', fontsize=11)
+            # ax.set_title(
+            #     'Top 15 Products by Average Transaction Value',
+            #     fontsize=12,
+            #     fontweight='bold'
+            # )
+            # ax.grid(True, alpha=0.3, axis='x')
+            # show_chart_with_ai(
+            #     fig_profit,
+            #     "Most Profitable Products",
+            #     profit_products['ProductName'].tolist(),
+            #     profit_products['Avg_Transaction_Value'].tolist(),
+            #     key="exact_profit_products"
+            # )
 
-            st.markdown("### 📊 Product Insights")
-            st.write(f"Total Unique Products: {len(product_stats)}")
-            st.write(f"Top Product Revenue: £{product_stats.iloc[0]['Revenue']:,.2f}")
-            st.write(f"Average Product Revenue: £{product_stats['Revenue'].mean():,.2f}")
-            st.write(f"Median Product Revenue: £{product_stats['Revenue'].median():,.2f}")
+            # st.markdown("### 📊 Product Insights")
+            # st.write(f"Total Unique Products: {len(product_stats)}")
+            # st.write(f"Top Product Revenue: £{product_stats.iloc[0]['Revenue']:,.2f}")
+            # st.write(f"Average Product Revenue: £{product_stats['Revenue'].mean():,.2f}")
+            # st.write(f"Median Product Revenue: £{product_stats['Revenue'].median():,.2f}")
 
 
 
@@ -702,126 +702,126 @@ def analytics_page():
         # SECTION 6: GEOGRAPHIC ANALYSIS
         # ====================================================================================
 
-        country_stats = df.groupby('Country').agg({
-            'InvoiceID': 'nunique',
-            'Quantity': 'sum',
-            'TotalAmount': 'sum',
-            'CustomerID': 'nunique',
-            'UnitPrice': 'mean'
-        }).reset_index()
-        country_stats.columns = [
-            'Country', 'Transactions', 'Quantity',
-            'Revenue', 'Unique_Customers', 'Avg_Price'
-        ]
-        country_stats['Avg_Customer_Value'] = (
-            country_stats['Revenue'] / country_stats['Unique_Customers']
-        )
-        country_stats['Avg_Transaction_Value'] = (
-            country_stats['Revenue'] / country_stats['Transactions']
-        )
-        country_stats = country_stats.sort_values('Revenue', ascending=False)
+        # country_stats = df.groupby('Country').agg({
+        #     'InvoiceID': 'nunique',
+        #     'Quantity': 'sum',
+        #     'TotalAmount': 'sum',
+        #     'CustomerID': 'nunique',
+        #     'UnitPrice': 'mean'   
+        # }).reset_index()
+        # country_stats.columns = [
+        #     'Country', 'Transactions', 'Quantity',
+        #     'Revenue', 'Unique_Customers', 'Avg_Price'
+        # ]
+        # country_stats['Avg_Customer_Value'] = (
+        #     country_stats['Revenue'] / country_stats['Unique_Customers']
+        # )
+        # country_stats['Avg_Transaction_Value'] = (
+        #     country_stats['Revenue'] / country_stats['Transactions']
+        # )
+        # country_stats = country_stats.sort_values('Revenue', ascending=False)
 
 
-        top_countries_plot = country_stats.head(20)
-        colors_revenue = plt.cm.RdYlGn(
-            np.linspace(0.3, 0.9, len(top_countries_plot))
-        )
-        fig_geo_rev, ax = plt.subplots(figsize=(6, 4))
-        ax.barh(
-            range(len(top_countries_plot)),
-            top_countries_plot['Revenue'],
-            color=colors_revenue
-        )
-        ax.set_yticks(range(len(top_countries_plot)))
-        ax.set_yticklabels(top_countries_plot['Country'], fontsize=9)
-        ax.set_xlabel('Revenue (£ Thousands)')
-        ax.set_title('Top 20 Countries by Revenue', fontweight='bold')
-        ax.grid(True, alpha=0.3, axis='x')
-        show_chart_with_ai(
-            fig_geo_rev,
-            "Top Countries by Revenue",
-            top_countries_plot['Country'].tolist(),
-            top_countries_plot['Revenue'].tolist(),
-            key="geo_top_revenue"
-        )
+        # top_countries_plot = country_stats.head(20)
+        # colors_revenue = plt.cm.RdYlGn(
+        #     np.linspace(0.3, 0.9, len(top_countries_plot))
+        # )
+        # fig_geo_rev, ax = plt.subplots(figsize=(6, 4))
+        # ax.barh(
+        #     range(len(top_countries_plot)),
+        #     top_countries_plot['Revenue'],
+        #     color=colors_revenue
+        # )
+        # ax.set_yticks(range(len(top_countries_plot)))
+        # ax.set_yticklabels(top_countries_plot['Country'], fontsize=9)
+        # ax.set_xlabel('Revenue (£ Thousands)')
+        # ax.set_title('Top 20 Countries by Revenue', fontweight='bold')
+        # ax.grid(True, alpha=0.3, axis='x')
+        # show_chart_with_ai(
+        #     fig_geo_rev,
+        #     "Top Countries by Revenue",
+        #     top_countries_plot['Country'].tolist(),
+        #     top_countries_plot['Revenue'].tolist(),
+        #     key="geo_top_revenue"
+        # )
 
-        top_countries_cust = country_stats.head(15)
-        fig_geo_cust, ax = plt.subplots(figsize=(6, 4))
-        ax.bar(
-            range(len(top_countries_cust)),
-            top_countries_cust['Unique_Customers'],
-            color='#4ECDC4',
-            alpha=0.8
-        )
-        ax.set_xticks(range(len(top_countries_cust)))
-        ax.set_xticklabels(
-            top_countries_cust['Country'],
-            rotation=45,
-            ha='right'
-        )
-        ax.set_ylabel('Number of Customers')
-        ax.set_title('Top 15 Countries by Customer Count', fontweight='bold')
-        ax.grid(True, alpha=0.3, axis='y')
-        show_chart_with_ai(
-            fig_geo_cust,
-            "Customer Count by Country",
-            top_countries_cust['Country'].tolist(),
-            top_countries_cust['Unique_Customers'].tolist(),
-            key="geo_customer_count"
-        )
+        # top_countries_cust = country_stats.head(15)
+        # fig_geo_cust, ax = plt.subplots(figsize=(6, 4))
+        # ax.bar(
+        #     range(len(top_countries_cust)),
+        #     top_countries_cust['Unique_Customers'],
+        #     color='#4ECDC4',
+        #     alpha=0.8
+        # )
+        # ax.set_xticks(range(len(top_countries_cust)))
+        # ax.set_xticklabels(
+        #     top_countries_cust['Country'],
+        #     rotation=45,
+        #     ha='right'
+        # )
+        # ax.set_ylabel('Number of Customers')
+        # ax.set_title('Top 15 Countries by Customer Count', fontweight='bold')
+        # ax.grid(True, alpha=0.3, axis='y')
+        # show_chart_with_ai(
+        #     fig_geo_cust,
+        #     "Customer Count by Country",
+        #     top_countries_cust['Country'].tolist(),
+        #     top_countries_cust['Unique_Customers'].tolist(),
+        #     key="geo_customer_count"
+        # )
 
-        high_value_countries = country_stats.nlargest(15, 'Avg_Customer_Value')
-        fig_geo_value, ax = plt.subplots(figsize=(6, 4))
-        ax.barh(
-            range(len(high_value_countries)),
-            high_value_countries['Avg_Customer_Value'],
-            color='#F18F01',
-            alpha=0.8
-        )
-        ax.set_yticks(range(len(high_value_countries)))
-        ax.set_yticklabels(high_value_countries['Country'], fontsize=9)
-        ax.set_xlabel('Average Customer Value (£)')
-        ax.set_title('Top 15 Countries by Avg Customer Value', fontweight='bold')
-        ax.grid(True, alpha=0.3, axis='x')
-        show_chart_with_ai(
-            fig_geo_value,
-            "High Value Countries",
-            high_value_countries['Country'].tolist(),
-            high_value_countries['Avg_Customer_Value'].tolist(),
-            key="geo_high_value"
-        )
+        # high_value_countries = country_stats.nlargest(15, 'Avg_Customer_Value')
+        # fig_geo_value, ax = plt.subplots(figsize=(6, 4))
+        # ax.barh(
+        #     range(len(high_value_countries)),
+        #     high_value_countries['Avg_Customer_Value'],
+        #     color='#F18F01',
+        #     alpha=0.8
+        # )
+        # ax.set_yticks(range(len(high_value_countries)))
+        # ax.set_yticklabels(high_value_countries['Country'], fontsize=9)
+        # ax.set_xlabel('Average Customer Value (£)')
+        # ax.set_title('Top 15 Countries by Avg Customer Value', fontweight='bold')
+        # ax.grid(True, alpha=0.3, axis='x')
+        # show_chart_with_ai(
+        #     fig_geo_value,
+        #     "High Value Countries",
+        #     high_value_countries['Country'].tolist(),
+        #     high_value_countries['Avg_Customer_Value'].tolist(),
+        #     key="geo_high_value"
+        # )
 
-        fig_geo_scatter, ax = plt.subplots(figsize=(6, 4))
-        scatter = ax.scatter(
-            country_stats['Unique_Customers'],
-            country_stats['Revenue'],
-            s=country_stats['Transactions'] / 2,
-            alpha=0.6,
-            c=country_stats['Avg_Customer_Value'],
-            cmap='plasma'
-        )
-        ax.set_xlabel('Customer Count')
-        ax.set_ylabel('Revenue (£ Thousands)')
-        ax.set_title(
-            'Market Size vs Revenue (Size=Transactions, Color=Value)',
-            fontweight='bold'
-        )
-        ax.grid(True, alpha=0.3)
-        # annotate top 5 countries
-        for _, row in country_stats.head(5).iterrows():
-            ax.annotate(
-                row['Country'],
-                (row['Unique_Customers'], row['Revenue']),
-                fontsize=8
-            )
-        plt.colorbar(scatter, ax=ax, label='Avg Customer Value (£)')
-        show_chart_with_ai(
-            fig_geo_scatter,
-            "Market Penetration Matrix",
-            country_stats['Country'].head(10).tolist(),
-            country_stats['Revenue'].head(10).tolist(),
-            key="geo_market_matrix"
-        )
+        # fig_geo_scatter, ax = plt.subplots(figsize=(6, 4))
+        # scatter = ax.scatter(
+        #     country_stats['Unique_Customers'],
+        #     country_stats['Revenue'],
+        #     s=country_stats['Transactions'] / 2,
+        #     alpha=0.6,
+        #     c=country_stats['Avg_Customer_Value'],
+        #     cmap='plasma'
+        # )
+        # ax.set_xlabel('Customer Count')
+        # ax.set_ylabel('Revenue (£ Thousands)')
+        # ax.set_title(
+        #     'Market Size vs Revenue (Size=Transactions, Color=Value)',
+        #     fontweight='bold'
+        # )
+        # ax.grid(True, alpha=0.3)
+        # # annotate top 5 countries
+        # for _, row in country_stats.head(5).iterrows():
+        #     ax.annotate(
+        #         row['Country'],
+        #         (row['Unique_Customers'], row['Revenue']),
+        #         fontsize=8
+        #     )
+        # plt.colorbar(scatter, ax=ax, label='Avg Customer Value (£)')
+        # show_chart_with_ai(
+        #     fig_geo_scatter,
+        #     "Market Penetration Matrix",
+        #     country_stats['Country'].head(10).tolist(),
+        #     country_stats['Revenue'].head(10).tolist(),
+        #     key="geo_market_matrix"
+        # )
 
 
 
