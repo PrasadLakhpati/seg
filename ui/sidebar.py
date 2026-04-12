@@ -1,21 +1,3 @@
-# import streamlit as st
-
-# def sidebar():
-    # role = st.session_state.user["role"]
-
-    # st.sidebar.title("SegAI Menu")
-
-    # if role == "admin":
-    #     return st.sidebar.radio("Go to", ["Predict", "Analytics", "Admin"])
-
-    # if role == "analyst":
-    #     return st.sidebar.radio("Go to", ["Predict", "Analytics"])
-
-    # return st.sidebar.radio("Go to", ["Predict"])
-
-
-    
-
 import streamlit as st
 from utils.session import logout
 

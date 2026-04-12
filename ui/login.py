@@ -37,31 +37,3 @@ def login_page():
             st.rerun()
         else:
             st.error("Invalid credentials")
-
-    
-
-
-
-
-
-
-
-
-
-# import streamlit as st
-# from core.auth import login_user
-
-# def login_page():
-#     st.title("🔐 SegAI Login")
-
-#     username = st.text_input("Username")
-#     password = st.text_input("Password", type="password")
-
-#     if st.button("Login"):
-#         user = login_user(username, password)
-#         if user:
-#             st.session_state.user = user
-#             st.success("Login successful")
-#             st.rerun()
-#         else:
-#             st.error("Invalid credentials")
