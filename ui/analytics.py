@@ -272,7 +272,7 @@ def analytics_page():
     # CLOTH DATA CHARTS
     # ============================
     elif dataset == "cloth":
-        rfm = df[["Recency", "Frequency", "Monetary", "Cluster"]].drop_duplicates()
+        rfm = df[["Recency", "Frequency", "Monetary", "Cluster"]].drop_duplicates().reset_index(drop=True)
         scaler = joblib.load("models/cloth/scaler.pkl")
         kmeans = joblib.load("models/cloth/model.pkl")
 
